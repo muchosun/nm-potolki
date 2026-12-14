@@ -47,7 +47,7 @@ test("delivers a quiz lead to MAX", async () => {
   assert.match(body.text, /Расчёт на сайте: 19 500 ₽/);
   assert.match(body.text, /Реклама: yandex \/ potolki_krd, запрос: натяжной потолок \(Директ\)/);
   assert.match(body.text, /Страница: \/nm-potolki\/#quiz/);
-  assert.equal(body.attachments[0].type, "contact");
+  assert.equal(body.attachments, undefined);
 });
 
 test("sends to a user when no chat is set", async () => {

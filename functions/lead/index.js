@@ -126,18 +126,6 @@ function formatMessage(lead) {
   return lines.join("\n").slice(0, 4000);
 }
 
-function contactAttachment(lead) {
-  const phone = `+${lead.phone.replace(/\D/g, "")}`;
-  const name = `Клиент НМ #${lead.id.slice(0, 8)}`;
-  return [{
-    type: "contact",
-    payload: {
-      name,
-      vcf_phone: `TEL;TYPE=CELL:${phone}`,
-      vcf_info: ["BEGIN:VCARD", "VERSION:3.0", `FN:${name}`, `TEL;TYPE=CELL:${phone}`, "END:VCARD", ""].join("\r\n"),
-    },
-  }];
-}
 
 async function sendToMax(lead, maxRequest = requestMax) {
   const token = String(process.env.MAX_BOT_TOKEN || "").trim();
@@ -155,7 +143,6 @@ async function sendToMax(lead, maxRequest = requestMax) {
     headers: { Authorization: token, "Content-Type": "application/json" },
     body: JSON.stringify({
       text: formatMessage(lead),
-      attachments: contactAttachment(lead),
       format: "markdown",
       notify: true,
       disable_link_preview: true,

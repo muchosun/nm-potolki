@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Подключает бота MAX к функции заявок nm-potolki-lead.
+# Подключает бота MAX к функции заявок nm-potolki-lead и выкладывает текущий код функции.
+# Использование: connect-max.sh [ID чата]  (без ID — найдёт чаты бота сам).
 # Токен вводится скрыто, не попадает в историю, файлы и GitHub — только в переменные функции.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -15,9 +16,12 @@ if [[ -z "$MAX_BOT_TOKEN" || "$MAX_BOT_TOKEN" == *[^A-Za-z0-9_.:-]* ]]; then
 fi
 echo "Токен принят (${#MAX_BOT_TOKEN} символов)."
 export MAX_BOT_TOKEN
-echo "Ищу чаты, куда добавлен бот…"
-node scripts/find-max-chat-id.js || { echo "Напишите любое сообщение в чат с ботом и запустите ещё раз."; exit 1; }
-read 'MAX_CHAT_ID?ID чата «Настоящие мастера» (число из списка выше): '
+MAX_CHAT_ID="${1:-}"
+if [[ -z "$MAX_CHAT_ID" ]]; then
+  echo "Ищу чаты, куда добавлен бот…"
+  node scripts/find-max-chat-id.js || { echo "Напишите любое сообщение в чат с ботом и запустите ещё раз."; exit 1; }
+  read 'MAX_CHAT_ID?ID чата «Настоящие мастера» (число из списка выше): '
+fi
 [[ "$MAX_CHAT_ID" =~ ^-?[0-9]+$ ]] || { echo "Нужно число."; exit 1; }
 
 zip -qr "$ZIP" index.js max-client.js package.json certs
