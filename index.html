@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Натяжные потолки под ключ в Краснодаре — Настоящие мастера</title>
+<meta name="description" content="Натяжные потолки под ключ в Краснодаре. Цена сразу — без сюрпризов на замере. Своё производство полотен, мастер Игорь Пономаренко. 8 918 238 30 59">
+<!-- Сайт на согласовании: убрать noindex перед запуском рекламы -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="#top" aria-label="Настоящие мастера — на главную">
+      <span class="brand__mark"><img src="assets/logo-mark.svg" alt="" width="40" height="40"></span>
+      <span class="brand__word"><span class="red">НАСТОЯЩИЕ</span><span>МАСТЕРА</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#types">Потолки</a>
+      <a href="#rooms">Цены</a>
+      <a href="#light">Освещение</a>
+      <a href="#works">Работы</a>
+      <a href="#steps">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone" href="tel:+79182383059">8 918 238 30 59</a>
+      <a class="btn btn--red header__cta" href="#quiz">Бесплатный замер</a>
+      <a class="icon-btn icon-btn--red header__call" href="tel:+79182383059" aria-label="Позвонить 8 918 238 30 59">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+      </a>
+      <button class="icon-btn header__burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Первый экран -->
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow">Студия натяжных потолков · Краснодар</p>
+      <h1 class="hero__title">Натяжные потолки под ключ. <span class="red">Цена сразу</span> — без сюрпризов на замере</h1>
+      <p class="hero__lead">Игорь Пономаренко сам замеряет, сам кроит полотно на своём производстве и сам принимает работу. Светильники — в той же смете.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--red btn--lg" href="#quiz">Вызвать замерщика</a>
+        <a class="btn btn--ghost btn--lg" href="#rooms">Цены по комнатам</a>
+      </div>
+      <ul class="facts">
+        <li><b>Своё</b><span>производство полотен</span></li>
+        <li><b>Сразу</b><span>цена под ключ, до замера</span></li>
+        <li><b>[После]</b><span>оплата — после монтажа</span></li>
+        <li><b>[N] лет</b><span>гарантия на монтаж</span></li>
+      </ul>
+    </div>
+
+    <div class="calc corners" id="calc">
+      <i class="sq sq--tl"></i><i class="sq sq--tr"></i><i class="sq sq--bl"></i><i class="sq sq--br"></i>
+      <div class="calc__card">
+        <p class="eyebrow">Калькулятор потолка</p>
+        <h2 class="calc__title">Сколько стоит ваш потолок</h2>
+        <fieldset class="calc__group">
+          <legend>Фактура</legend>
+          <div class="pills" data-calc="texture"></div>
+        </fieldset>
+        <label class="range">
+          <span class="range__head">Площадь потолка <b><output data-calc="areaOut">18</output> м²</b></span>
+          <input type="range" min="2" max="120" step="1" value="18" data-calc="area">
+        </label>
+        <div class="stepper">
+          <span>Светильники</span>
+          <div class="stepper__ctrl">
+            <button type="button" data-calc="less" aria-label="Меньше светильников">−</button>
+            <output data-calc="lightsOut">4</output>
+            <button type="button" data-calc="more" aria-label="Больше светильников">+</button>
+          </div>
+        </div>
+        <div class="sum">
+          <div><span>Полотно, <span data-calc="texName">матовый</span>, <span data-calc="areaOut2">18</span> м²</span><span><span data-calc="canvasSum">0</span> ₽</span></div>
+          <div><span>Светильники, <span data-calc="lightsOut2">4</span> шт.</span><span><span data-calc="lightsSum">0</span> ₽</span></div>
+          <div class="sum__total"><span>Примерно под ключ</span><strong>≈ <span data-calc="total">0</span> ₽</strong></div>
+        </div>
+        <form class="lead-form lead-form--row" data-lead="calc" novalidate>
+          <label class="field"><span class="sr-only">Телефон</span><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required></label>
+          <button class="btn btn--red" type="submit">Точный расчёт</button>
+          <p class="consent">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="messengers"><span>или напишите:</span><a href="#" data-messenger="telegram">Telegram</a><a href="#" data-messenger="max">MAX</a><a href="#" data-messenger="whatsapp">WhatsApp</a></div>
+        <p class="note">Расчёт примерный. Точную цену Игорь назовёт на бесплатном замере.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Виды потолков -->
+<section class="section section--light" id="types">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="h2">Какие потолки <span class="red-dark">делаем</span></h2>
+      <p class="section__lead">Любые цвета и фактуры. Точную сумму назовём после замера.</p>
+    </div>
+    <div class="types scroller" data-list="types"></div>
+  </div>
+</section>
+
+<!-- Цены по комнатам -->
+<section class="section" id="rooms">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="h2">Цены <span class="red">под ключ</span> по комнатам</h2>
+      <p class="section__lead section__lead--dark">Полотно, профиль, монтаж и светильники — одной суммой, без «от 120 ₽ за метр».</p>
+    </div>
+    <div class="rooms" data-list="rooms"></div>
+  </div>
+</section>
+
+<!-- Квиз -->
+<section class="section section--red" id="quiz">
+  <div class="wrap quiz-wrap">
+    <div class="quiz-intro">
+      <h2 class="h2 h2--white">3 вопроса — расчёт и подарок</h2>
+      <p>Ответьте на три вопроса, выберите подарок к потолку — Игорь перезвонит с точной суммой.</p>
+      <div class="master-chip">
+        <div class="photo photo--chip" aria-hidden="true">Фото</div>
+        <div><b>Игорь Пономаренко</b><span>мастер, отвечает лично</span></div>
+      </div>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="quiz__step" data-step="1">
+        <p class="eyebrow">Вопрос 1 из 3</p>
+        <h3>Параметры помещения</h3>
+        <label class="range"><span class="range__head">Площадь <b><output data-q="areaOut">18</output> м²</b></span><input type="range" min="2" max="120" value="18" data-q="area"></label>
+        <label class="range"><span class="range__head">Светильники <b><output data-q="lightsOut">6</output> шт.</b></span><input type="range" min="0" max="40" value="6" data-q="lights"></label>
+        <div class="quiz__nav"><button class="btn btn--red" type="button" data-q-next>Далее</button></div>
+      </div>
+
+      <div class="quiz__step" data-step="2" hidden>
+        <p class="eyebrow">Вопрос 2 из 3</p>
+        <h3>Когда планируете монтаж?</h3>
+        <div class="options" data-q-options="when"></div>
+        <div class="quiz__nav"><button class="btn btn--ghost" type="button" data-q-back>Назад</button><button class="btn btn--red" type="button" data-q-next>Далее</button></div>
+      </div>
+
+      <div class="quiz__step" data-step="3" hidden>
+        <p class="eyebrow">Вопрос 3 из 3</p>
+        <h3>Выберите подарок к потолку</h3>
+        <div class="options options--gifts" data-q-options="gift"></div>
+        <div class="quiz__nav"><button class="btn btn--ghost" type="button" data-q-back>Назад</button><button class="btn btn--red" type="button" data-q-next>Далее</button></div>
+      </div>
+
+      <div class="quiz__step" data-step="4" hidden>
+        <h3>Куда прислать расчёт?</h3>
+        <div class="quiz__summary">
+          <span><span data-q="sumArea">18</span> м², светильников: <span data-q="sumLights">6</span> · монтаж: <span data-q="sumWhen"></span></span>
+          <span>Подарок: <b data-q="sumGift"></b></span>
+          <strong>≈ <span data-q="sumTotal">0</span> ₽</strong>
+        </div>
+        <form class="lead-form lead-form--row" data-lead="quiz" novalidate>
+          <label class="field"><span class="sr-only">Телефон</span><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required></label>
+          <button class="btn btn--red" type="submit">Получить расчёт</button>
+          <p class="consent">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="messengers"><span>или в мессенджер:</span><a href="#" data-messenger="telegram">Telegram</a><a href="#" data-messenger="max">MAX</a><a href="#" data-messenger="whatsapp">WhatsApp</a></div>
+        <div class="quiz__nav"><button class="btn btn--ghost" type="button" data-q-back>Назад</button></div>
+      </div>
+
+      <p class="quiz__foot">Замер бесплатно · договор на месте · гарантия [N] лет</p>
+    </div>
+  </div>
+</section>
+
+<!-- Освещение -->
+<section class="section" id="light">
+  <div class="wrap light">
+    <div class="light__text">
+      <p class="eyebrow">Свет под ключ</p>
+      <h2 class="h2">Свет — в той же смете, за один заход</h2>
+      <p class="section__lead section__lead--dark">Закладываем проводку и закладные до натяжки полотна, поэтому освещение ставим вместе с потолком.</p>
+    </div>
+    <div class="light__grid">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><h3>Точечные светильники</h3><p>Встроенные и накладные, любые размеры и цвета корпуса.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M6 6v5M12 6v8M18 6v5"/></svg><h3>Трековые системы</h3><p>Встраиваемые и магнитные треки заподлицо с полотном.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 8h18M3 16h18"/></svg><h3>Световые линии</h3><p>Прямые, угловые и сквозные линии по стене и потолку.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5 5v14M19 5v14"/></svg><h3>Скрытые карнизы</h3><p>Ниша под шторы с подсветкой или без неё.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Работы -->
+<section class="section section--tight" id="works">
+  <div class="wrap">
+    <h2 class="h2">Наши <span class="red">работы</span></h2>
+    <div class="works scroller">
+      <figure class="photo">Кухня</figure>
+      <figure class="photo">Гостиная, световые линии</figure>
+      <figure class="photo">Спальня, парящий потолок</figure>
+      <figure class="photo">Коридор, треки</figure>
+      <figure class="photo">Санузел</figure>
+      <figure class="photo">Детская</figure>
+    </div>
+  </div>
+</section>
+
+<!-- Как работаем -->
+<section class="section section--light" id="steps">
+  <div class="wrap">
+    <h2 class="h2">Как мы работаем</h2>
+    <ol class="steps">
+      <li><b>01</b><h3>Заявка</h3><p>Звоните или оставляете телефон — договариваемся о времени замера.</p></li>
+      <li><b>02</b><h3>Бесплатный замер</h3><p>Мастер приезжает с образцами фактур и сразу называет цену.</p></li>
+      <li><b>03</b><h3>Производство</h3><p>Полотно кроим и свариваем по вашим размерам на своём производстве.</p></li>
+      <li class="steps__last"><b>04</b><h3>Монтаж и свет</h3><p>Натягиваем полотно, ставим светильники, убираем за собой.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Мастер -->
+<section class="section">
+  <div class="wrap master">
+    <figure class="photo photo--square">Фото Игоря на объекте</figure>
+    <div class="master__text">
+      <p class="eyebrow">Мастер</p>
+      <h2 class="h2">Игорь Пономаренко</h2>
+      <p class="section__lead section__lead--dark">Основатель студии «Настоящие мастера». Сам выезжает на замер, отвечает за производство полотна и принимает каждый объект.</p>
+      <a class="big-phone" href="tel:+79182383059">8 918 238 30 59</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <p class="footer__brand"><span class="red">Настоящие</span><br>мастера</p>
+        <p class="footer__tag">Студия натяжных потолков · собственное производство</p>
+      </div>
+      <div class="footer__contacts">
+        <a class="big-phone" href="tel:+79182383059">8 918 238 30 59</a>
+        <a class="big-phone" href="tel:+79773475339">8 977 347 53 39</a>
+        <p>Краснодар и Краснодарский край · [Часы работы]</p>
+        <div class="messengers messengers--buttons"><a href="#" data-messenger="telegram">Telegram</a><a href="#" data-messenger="max">MAX</a><a href="#" data-messenger="whatsapp">WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom"><span>© Настоящие мастера, <span data-year></span></span><a href="privacy.html">Политика конфиденциальности</a></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Быстрые действия">
+  <a href="tel:+79182383059">Позвонить</a>
+  <a href="#" data-messenger="whatsapp">Написать</a>
+  <a class="mbar__main" href="#quiz">Расчёт</a>
+</nav>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
