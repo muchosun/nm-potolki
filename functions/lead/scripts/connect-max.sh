@@ -8,6 +8,12 @@ FN=nm-potolki-lead
 ZIP=$(mktemp -d)/nm-lead.zip
 
 read -rs 'MAX_BOT_TOKEN?Токен бота «Настоящие мастера Заявки»: '; echo
+MAX_BOT_TOKEN="${MAX_BOT_TOKEN//[[:space:]]/}"
+if [[ -z "$MAX_BOT_TOKEN" || "$MAX_BOT_TOKEN" == *[^A-Za-z0-9_.:-]* ]]; then
+  echo "Токен пустой или с лишними символами (длина ${#MAX_BOT_TOKEN}). Скопируйте его кнопкой «Копировать» в консоли MAX и вставьте ещё раз."
+  exit 1
+fi
+echo "Токен принят (${#MAX_BOT_TOKEN} символов)."
 export MAX_BOT_TOKEN
 echo "Ищу чаты, куда добавлен бот…"
 node scripts/find-max-chat-id.js || { echo "Напишите любое сообщение в чат с ботом и запустите ещё раз."; exit 1; }
