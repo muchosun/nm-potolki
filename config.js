@@ -14,7 +14,7 @@ window.NM_CONFIG = {
 
   // Адрес функции, которая принимает заявки (Yandex Cloud Functions).
   // Пока пусто — форма честно предлагает позвонить или написать.
-  leadEndpoint: '',
+  leadEndpoint: 'https://functions.yandexcloud.net/d4e2l4v53o298hpsfd90',
 
   // Ссылки на мессенджеры. Пустая строка — кнопка показывает «скоро».
   messengers: {
