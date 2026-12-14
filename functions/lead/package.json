@@ -1,0 +1,9 @@
+{
+  "name": "nm-potolki-lead",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Yandex Cloud Function: leads from the NM ceilings site to MAX",
+  "main": "index.js",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" }
+}

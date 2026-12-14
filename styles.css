@@ -313,3 +313,5 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
