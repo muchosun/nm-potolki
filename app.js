@@ -2,7 +2,7 @@
   'use strict';
 
   var cfg = window.NM_CONFIG || {};
-  var P = cfg.prices || { mat: 650, gloss: 650, satin: 650, fabric: 1400, light: 1300 };
+  var P = cfg.prices || { mat: 700, gloss: 700, satin: 700, fabric: 1400, light: 850 };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -30,7 +30,8 @@
   ];
   var ROOMS = [['Кухня', 9, 4], ['Спальня', 14, 6], ['Детская', 12, 4], ['Гостиная', 20, 8], ['Санузел', 5, 3], ['Квартира целиком', 55, 18]];
   var WHEN = ['В ближайшие дни', 'В течение месяца', 'Пока присматриваюсь'];
-  var GIFTS = ['Светильники в подарок', 'Подсветка по периметру', 'Скидка [N] ₽'];
+  var GIFT_LIST = (cfg.gifts || []).filter(function (g) { return g && g.enabled !== false && g.label; });
+  var GIFTS = GIFT_LIST.map(function (g) { return g.label; });
   var ICON_LIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
 
   var plural = function (n, one, few, many) {
@@ -138,7 +139,8 @@
     var box = $('[data-q-options="' + name + '"]', quiz);
     if (!box) return;
     box.innerHTML = list.map(function (label, i) {
-      return '<button type="button" class="option" data-i="' + i + '" aria-pressed="' + (q[name] === i) + '">' + (name === 'gift' ? ICON_LIGHT : '') + '<span>' + esc(label) + '</span></button>';
+      var note = name === 'gift' && GIFT_LIST[i] && GIFT_LIST[i].note ? '<small>' + esc(GIFT_LIST[i].note) + '</small>' : '';
+      return '<button type="button" class="option" data-i="' + i + '" aria-pressed="' + (q[name] === i) + '">' + (name === 'gift' ? ICON_LIGHT : '') + '<span>' + esc(label) + note + '</span></button>';
     }).join('');
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]');
@@ -153,7 +155,7 @@
     setText('[data-q="areaOut"],[data-q="sumArea"]', q.area, quiz);
     setText('[data-q="lightsOut"],[data-q="sumLights"]', q.lights, quiz);
     setText('[data-q="sumWhen"]', WHEN[q.when].toLowerCase(), quiz);
-    setText('[data-q="sumGift"]', GIFTS[q.gift], quiz);
+    setText('[data-q="sumGift"]', GIFTS[q.gift] || 'без подарка', quiz);
     setText('[data-q="sumTotal"]', fmt(turnkey(q.area, q.lights)), quiz);
   }
   if (quiz) {
@@ -245,7 +247,7 @@
         page: location.href,
         utm: utm(),
         details: source === 'quiz'
-          ? { area: q.area, lights: q.lights, when: WHEN[q.when], gift: GIFTS[q.gift], estimate: Math.round(turnkey(q.area, q.lights)) }
+          ? { area: q.area, lights: q.lights, when: WHEN[q.when], gift: GIFTS[q.gift] || '', estimate: Math.round(turnkey(q.area, q.lights)) }
           : { texture: calc.tex, area: calc.area, lights: calc.lights, estimate: Math.round(turnkey(calc.area, calc.lights, calc.tex)) }
       };
       if (!cfg.leadEndpoint) {
@@ -297,6 +299,75 @@
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  /* ---------- Terms from config ---------- */
+  if (cfg.warrantyYears) {
+    var wy = Number(cfg.warrantyYears);
+    setText('[data-warranty-years]', wy + ' ' + plural(wy, 'год', 'года', 'лет'));
+  }
+  if (cfg.hours) setText('[data-hours]', cfg.hours);
+  var legal = cfg.legal || {}, legalEl = $('[data-legal]');
+  if (legalEl && legal.name && /^\d{10,12}$/.test(String(legal.inn || ''))) {
+    legalEl.innerHTML = esc(legal.name) + ', ИНН ' + esc(legal.inn) +
+      ' · <a href="https://egrul.nalog.ru/" target="_blank" rel="noopener">Проверить ИП</a>';
+    legalEl.hidden = false;
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var lb = $('[data-lightbox]');
+  var shots = $$('#works .work img');
+  if (lb && shots.length) {
+    var lbImg = $('img', lb), lbCap = $('figcaption', lb), lbIdx = 0, lbReturn = null;
+    var show = function (i) {
+      lbIdx = (i + shots.length) % shots.length;
+      var src = shots[lbIdx];
+      lbImg.src = src.currentSrc || src.src;
+      lbImg.alt = src.alt;
+      lbCap.textContent = src.alt + ' · ' + (lbIdx + 1) + ' из ' + shots.length;
+    };
+    var openLb = function (i) {
+      lbReturn = document.activeElement;
+      show(i);
+      lb.hidden = false;
+      document.body.classList.add('no-scroll');
+      $('[data-lb="close"]', lb).focus();
+      goal('gallery_open');
+    };
+    var closeLb = function () {
+      lb.hidden = true;
+      document.body.classList.remove('no-scroll');
+      if (lbReturn && lbReturn.focus) lbReturn.focus();
+    };
+    shots.forEach(function (img, i) {
+      var fig = img.closest('.work');
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', 'Открыть фото: ' + img.alt);
+      fig.addEventListener('click', function () { openLb(i); });
+      fig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); } });
+    });
+    lb.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lb]');
+      if (b) {
+        var act = b.getAttribute('data-lb');
+        if (act === 'close') closeLb(); else show(lbIdx + (act === 'next' ? 1 : -1));
+      } else if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowRight') show(lbIdx + 1);
+      else if (e.key === 'ArrowLeft') show(lbIdx - 1);
+    });
+    var tx = null;
+    lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 40) show(lbIdx + (dx < 0 ? 1 : -1));
+      tx = null;
     });
   }
 

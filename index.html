@@ -58,8 +58,8 @@
       <ul class="facts">
         <li><b>Своё</b><span>производство полотен</span></li>
         <li><b>Сразу</b><span>цена под ключ, до замера</span></li>
-        <li><b>[После]</b><span>оплата — после монтажа</span></li>
-        <li><b>[N] лет</b><span>гарантия на монтаж</span></li>
+        <li><b>По договору</b><span>оплата после монтажа</span></li>
+        <li><b data-warranty-years>25 лет</b><span>гарантия на полотно</span></li>
       </ul>
     </div>
 
@@ -97,7 +97,7 @@
           <p class="form-msg" role="status" aria-live="polite"></p>
         </form>
         <div class="messengers"><span>или напишите:</span><a href="#" data-messenger="telegram">Telegram</a><a href="#" data-messenger="max">MAX</a><a href="#" data-messenger="whatsapp">WhatsApp</a></div>
-        <p class="note">Расчёт примерный. Точную цену Игорь назовёт на бесплатном замере.</p>
+        <p class="note">Расчёт примерный, цены без учёта налогов. Точную цену Игорь назовёт на бесплатном замере.</p>
       </div>
     </div>
   </div>
@@ -179,7 +179,7 @@
         <div class="quiz__nav"><button class="btn btn--ghost" type="button" data-q-back>Назад</button></div>
       </div>
 
-      <p class="quiz__foot">Замер бесплатно · договор на месте · гарантия [N] лет</p>
+      <p class="quiz__foot">Замер бесплатно · договор на месте · гарантия на полотно <span data-warranty-years>25 лет</span></p>
     </div>
   </div>
 </section>
@@ -229,6 +229,12 @@
       <li><b>03</b><h3>Производство</h3><p>Полотно кроим и свариваем по вашим размерам на своём производстве.</p></li>
       <li class="steps__last"><b>04</b><h3>Монтаж и свет</h3><p>Натягиваем полотно, ставим светильники, убираем за собой.</p></li>
     </ol>
+    <ul class="terms">
+      <li><b>Оплата.</b> Работаем по договору — оплата после монтажа. Без договора — предоплата.</li>
+      <li><b>Гарантия <span data-warranty-years>25 лет</span> на полотно.</b> Не гарантийные случаи — механические повреждения и затопление.</li>
+      <li><b>Цены без учёта налогов.</b> По договору с ИП итоговая сумма считается отдельно.</li>
+      <li><b>Участникам СВО и ветеранам</b> — индивидуальная скидка.</li>
+    </ul>
   </div>
 </section>
 
@@ -255,22 +261,29 @@
       </div>
       <div class="footer__contacts">
         <a class="big-phone" href="tel:+79182383059">8 918 238 30 59</a>
-        <a class="big-phone" href="tel:+79773475339">8 977 347 53 39</a>
-        <p>Краснодар и Краснодарский край · [Часы работы]</p>
+        <p>Краснодар и Краснодарский край</p>
+        <p data-hours>Заявки принимаем с 9:00 до 21:00 (МСК)</p>
         <div class="messengers messengers--buttons"><a href="#" data-messenger="telegram">Telegram</a><a href="#" data-messenger="max">MAX</a><a href="#" data-messenger="whatsapp">WhatsApp</a></div>
       </div>
     </div>
-    <div class="footer__bottom"><span>© Настоящие мастера, <span data-year></span></span><a href="privacy.html">Политика конфиденциальности</a></div>
+    <div class="footer__bottom"><span>© Настоящие мастера, <span data-year></span></span><span class="footer__legal" data-legal hidden></span><a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
 <nav class="mbar" aria-label="Быстрые действия">
   <a href="tel:+79182383059">Позвонить</a>
   <a href="#" data-messenger="whatsapp">Написать</a>
-  <a class="mbar__main" href="#quiz">Расчёт</a>
+  <a class="mbar__main" href="#quiz">Рассчитать</a>
 </nav>
 
 <div class="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Фото работы">
+  <figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__btn lightbox__close" type="button" data-lb="close" aria-label="Закрыть">×</button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lb="prev" aria-label="Предыдущее фото">‹</button>
+  <button class="lightbox__btn lightbox__next" type="button" data-lb="next" aria-label="Следующее фото">›</button>
+</div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
